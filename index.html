@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeVision - Market Heatmap</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- 侧边导航栏 (固定在最右侧) -->
+    <nav class="side-nav">
+        <a href="index.html" class="nav-item active" title="Home">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-label">Home</div>
+        </a>
+        <a href="watchlist.html" class="nav-item" id="nav-watchlist" title="Watchlist">
+            <div class="nav-icon">📋</div>
+            <div class="nav-label">Watchlist</div>
+        </a>
+        <div class="nav-item" title="Trends AI">
+            <div class="nav-icon">🤖</div>
+            <div class="nav-label">Trends AI</div>
+        </div>
+        <div class="nav-item" title="Charts">
+            <div class="nav-icon">📊</div>
+            <div class="nav-label">Charts</div>
+        </div>
+        <div class="nav-item" title="Dark Pool">
+            <div class="nav-icon">💧</div>
+            <div class="nav-label">Dark Pool</div>
+        </div>
+        <div class="nav-item" title="Trade">
+            <div class="nav-icon">⚡</div>
+            <div class="nav-label">Trade</div>
+        </div>
+        <div class="nav-spacer"></div>
+        
+        <!-- Account 相关的底部项 (整合为下拉菜单) -->
+        <div class="nav-item account-wrapper" id="account-trigger" title="Account">
+            <div class="nav-icon">👤</div>
+            <div class="nav-label">Account</div>
+            
+            <!-- Account Dropdown -->
+            <div class="account-dropdown" id="account-dropdown">
+                <div class="dropdown-item">
+                    <span class="dropdown-icon">⚙️</span>
+                    <span class="dropdown-text">Settings</span>
+                </div>
+                <div class="dropdown-item toggle-row">
+                    <span class="dropdown-text">Mode</span>
+                    <div class="mode-toggle-switch">
+                        <input type="checkbox" id="mode-checkbox" checked>
+                        <label for="mode-checkbox"></label>
+                    </div>
+                </div>
+                <div class="dropdown-item">
+                    <span class="dropdown-icon">❓</span>
+                    <span class="dropdown-text">Help</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="main-layout">
+        <!-- 顶部工具栏 -->
+        <header class="top-bar">
+            <div class="left-section">
+                <div class="logo">TradeVision</div>
+                <div class="market-timer">Open • 05:35:07 until close</div>
+            </div>
+            <div class="center-section">
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" placeholder="Search for anything">
+                </div>
+            </div>
+            <div class="right-section">
+                <button class="refer-btn">🎁 Refer + Earn</button>
+            </div>
+        </header>
+
+        <!-- Data view 区域 -->
+        <div class="view-wrapper">
+            <!-- Header View -->
+            <header class="header-view">
+                <div class="header-main-row">
+                    <div class="entity-info">
+                        <div class="entity-icon" style="background-color: #10b981;">H</div>
+                        <div class="entity-details">
+                            <div class="entity-name-row">
+                                <h1 class="entity-name">Health and Fitness</h1>
+                                <div class="watchlist-selector-container">
+                                    <button class="dropdown-arrow-btn" id="current-watchlist" type="button" aria-label="Open watchlist">▼</button>
+                                    <div class="watchlist-dropdown" id="watchlist-dropdown">
+                                        <div class="watchlist-option">
+                                            <span class="watchlist-icon-img">🇺🇸</span>
+                                            <span class="option-name">US Market (S&P 500)</span>
+                                        </div>
+                                        <div class="watchlist-option">
+                                            <span class="watchlist-icon-img">🔵</span>
+                                            <span class="option-name">NASDAQ 100</span>
+                                        </div>
+                                        <div class="watchlist-option">
+                                            <span class="watchlist-icon-flag" style="background-color: #3b82f6;"></span>
+                                            <span class="option-name">News Alert Starter Watchlist</span>
+                                        </div>
+                                        <div class="watchlist-option">
+                                            <span class="watchlist-icon-flag" style="background-color: #3b82f6;"></span>
+                                            <span class="option-name">My Watchlist</span>
+                                        </div>
+                                        <div class="watchlist-option">
+                                            <span class="watchlist-icon-flag" style="background-color: #ef4444;"></span>
+                                            <span class="option-name">Jan 5th</span>
+                                        </div>
+                                        <div class="watchlist-option">
+                                            <span class="watchlist-icon-flag" style="background-color: #f59e0b;"></span>
+                                            <span class="option-name">Tech</span>
+                                        </div>
+                                        <div class="watchlist-option">
+                                            <span class="watchlist-icon-flag" style="background-color: #a855f7;"></span>
+                                            <span class="option-name">Beauty and Fashion</span>
+                                        </div>
+                                        <div class="watchlist-option selected">
+                                            <span class="watchlist-icon-flag" style="background-color: #10b981;"></span>
+                                            <span class="option-name">Health and Fitness</span>
+                                            <span class="check-mark">✓</span>
+                                        </div>
+                                        <div class="watchlist-option">
+                                            <span class="watchlist-icon-flag" style="background-color: #ec4899;"></span>
+                                            <span class="option-name">Defense</span>
+                                        </div>
+                                        <div class="watchlist-option">
+                                            <span class="watchlist-icon-flag" style="background-color: #6366f1;"></span>
+                                            <span class="option-name">Travel and Hospitality</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="header-right-actions">
+                        <button class="action-btn-text">🔔 Alert</button>
+                    </div>
+                </div>
+                
+                <div class="header-tabs-row">
+                    <div class="tabs-left">
+                        <button class="header-sub-tab active">Overview</button>
+                        <button class="header-sub-tab">Market</button>
+                        <button class="header-sub-tab">News</button>
+                        <button class="header-sub-tab">Events</button>
+                        <button class="header-sub-tab">Trends AI</button>
+                        <button class="header-sub-tab">Dark Pool</button>
+                    </div>
+                    <button class="header-settings-btn" title="Settings">⚙️</button>
+                </div>
+            </header>
+
+        <!-- Main View Row -->
+        <div class="main-view-row">
+            <!-- Left Data Views -->
+            <div class="left-data-views">
+                <div class="view-group">
+                    <div class="summary-title-row">
+                        <div class="summary-title">Market Snapshot</div>
+                        <div class="summary-updated">Updated 38 minutes ago</div>
+                    </div>
+                    <div class="summary-bar" id="heatmap-summary"></div>
+                </div>
+                <div class="view-group">
+                    <div class="view-title-main">Market</div>
+                    <main class="content-area market-view-box">
+                        <div class="market-tabs">
+                            <button class="market-tab active" data-view="heatmap">Heatmap</button>
+                            <button class="market-tab" data-view="screener">Screener</button>
+                        </div>
+                        <div class="market-view-panel">
+                            <div id="heatmap-grid" class="heatmap-grid"></div>
+                            <div id="screener-view" class="screener-view" style="display: none;"></div>
+                        </div>
+                    </main>
+                </div>
+
+                <div class="view-group">
+                    <div class="view-title-main">Events</div>
+                    <main class="content-area events-view-box">
+                        <div class="events-week">
+                            <div class="day-card">
+                                <div class="day-name">Sun</div>
+                                <div class="day-date">Jan 11</div>
+                            </div>
+                            <div class="day-card">
+                                <div class="day-name">Mon</div>
+                                <div class="day-date">Jan 12</div>
+                            </div>
+                            <div class="day-card">
+                                <div class="day-name">Tue</div>
+                                <div class="day-date">Jan 13</div>
+                            </div>
+                            <div class="day-card">
+                                <div class="day-name">Wed</div>
+                                <div class="day-date">Jan 14</div>
+                            </div>
+                            <div class="day-card active">
+                                <div class="day-name">Thu</div>
+                                <div class="day-date">Jan 15</div>
+                            </div>
+                            <div class="day-card">
+                                <div class="day-name">Fri</div>
+                                <div class="day-date">Jan 16</div>
+                            </div>
+                            <div class="day-card">
+                                <div class="day-name">Sat</div>
+                                <div class="day-date">Jan 17</div>
+                            </div>
+                        </div>
+                        <div class="events-header-row">
+                            <div class="events-col time-col">Time</div>
+                            <div class="events-col event-col">Event</div>
+                            <div class="events-col type-col">Type</div>
+                            <div class="events-col actual-col">Actual</div>
+                            <div class="events-col prev-col">Prev</div>
+                            <div class="events-col est-col">Est</div>
+                            <div class="events-col chg-col">Chg</div>
+                        </div>
+                        <div class="events-list">
+                            <div class="event-row">
+                                <div class="event-time-col">08:30</div>
+                                <div class="event-text">
+                                    <div class="event-name">Export Prices MoM</div>
+                                </div>
+                                <div class="event-type">Economic</div>
+                                <div class="event-actual">0.3%</div>
+                                <div class="event-prev">-0.1%</div>
+                                <div class="event-est">0.2%</div>
+                                <div class="event-chg pos">+0.4%</div>
+                            </div>
+                            <div class="event-row">
+                                <div class="event-time-col">08:30</div>
+                                <div class="event-text">
+                                    <div class="event-name">Import Prices MoM</div>
+                                </div>
+                                <div class="event-type">Earnings</div>
+                                <div class="event-actual">0.2%</div>
+                                <div class="event-prev">0.0%</div>
+                                <div class="event-est">0.1%</div>
+                                <div class="event-chg pos">+0.2%</div>
+                            </div>
+                            <div class="event-row">
+                                <div class="event-time-col">08:30</div>
+                                <div class="event-text">
+                                    <div class="event-name">Initial Jobless Claims</div>
+                                </div>
+                                <div class="event-type">Dividends</div>
+                                <div class="event-actual">214k</div>
+                                <div class="event-prev">218k</div>
+                                <div class="event-est">216k</div>
+                                <div class="event-chg neg">-4k</div>
+                            </div>
+                            <div class="event-row">
+                                <div class="event-time-col">09:00</div>
+                                <div class="event-text">
+                                    <div class="event-name">NY Empire State Manufacturing Index</div>
+                                </div>
+                                <div class="event-type">Economic</div>
+                                <div class="event-actual">2.8</div>
+                                <div class="event-prev">-1.0</div>
+                                <div class="event-est">0.5</div>
+                                <div class="event-chg pos">+3.8</div>
+                            </div>
+                            <div class="event-row">
+                                <div class="event-time-col">09:30</div>
+                                <div class="event-text">
+                                    <div class="event-name">Philadelphia Fed Manufacturing Index</div>
+                                </div>
+                                <div class="event-type">Earnings</div>
+                                <div class="event-actual">4.1</div>
+                                <div class="event-prev">2.0</div>
+                                <div class="event-est">3.2</div>
+                                <div class="event-chg pos">+2.1</div>
+                            </div>
+                            <div class="event-row">
+                                <div class="event-time-col">10:00</div>
+                                <div class="event-text">
+                                    <div class="event-name">Fed Bostic Speech</div>
+                                </div>
+                                <div class="event-type">Dividends</div>
+                                <div class="event-actual">2.4</div>
+                                <div class="event-prev">2.1</div>
+                                <div class="event-est">2.2</div>
+                                <div class="event-chg pos">+0.3</div>
+                            </div>
+                            <div class="event-row">
+                                <div class="event-time-col">12:15</div>
+                                <div class="event-text">
+                                    <div class="event-name">Fed Barr Speech</div>
+                                </div>
+                                <div class="event-type">Economic</div>
+                                <div class="event-actual">1.8</div>
+                                <div class="event-prev">2.0</div>
+                                <div class="event-est">1.9</div>
+                                <div class="event-chg neg">-0.2</div>
+                            </div>
+                            <div class="event-row">
+                                <div class="event-time-col">14:30</div>
+                                <div class="event-text">
+                                    <div class="event-name">Fed Barkin Speech</div>
+                                </div>
+                                <div class="event-type">Earnings</div>
+                                <div class="event-actual">3.1</div>
+                                <div class="event-prev">2.7</div>
+                                <div class="event-est">2.9</div>
+                                <div class="event-chg pos">+0.4</div>
+                            </div>
+                            <div class="event-row">
+                                <div class="event-time-col">16:00</div>
+                                <div class="event-text">
+                                    <div class="event-name">Net Long-Term TIC Flows</div>
+                                </div>
+                                <div class="event-type">Dividends</div>
+                                <div class="event-actual">$86.2B</div>
+                                <div class="event-prev">$74.5B</div>
+                                <div class="event-est">$80.0B</div>
+                                <div class="event-chg pos">+11.7B</div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+
+                <div class="view-group">
+                    <div class="view-title-main">Trends</div>
+                    <main class="content-area trends-view-box">
+                        <div class="trend-grid">
+                            <div class="trend-card">
+                                <div class="trend-header">
+                                    <div class="trend-left">
+                                        <div class="trend-title-row">
+                                            <div class="trend-symbol">NVDA</div>
+                                            <div class="trend-company">Nvidia Corp</div>
+                                        </div>
+                                        <div class="trend-price-row">
+                                            <div class="trend-price">$182.75</div>
+                                            <div class="trend-change neg">-1.39%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="trend-chart">
+                                    <svg viewBox="0 0 900 300" preserveAspectRatio="none">
+                                        <path class="trend-line" d="M0,260 L40,230 L80,210 L120,220 L160,190 L200,210 L240,180 L280,200 L320,160 L360,170 L400,140 L440,150 L480,120 L520,130 L560,110 L600,90 L640,120 L680,80 L720,100 L760,70 L800,85 L840,60 L900,75"></path>
+                                        <line class="trend-baseline" x1="0" y1="140" x2="900" y2="140"></line>
+                                        <circle class="trend-point pos" cx="200" cy="210" r="4"></circle>
+                                        <circle class="trend-point pos" cx="360" cy="170" r="4"></circle>
+                                        <circle class="trend-point neg" cx="560" cy="110" r="4"></circle>
+                                        <circle class="trend-point pos" cx="760" cy="70" r="4"></circle>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="trend-card">
+                                <div class="trend-header">
+                                    <div class="trend-left">
+                                        <div class="trend-title-row">
+                                            <div class="trend-symbol">GOOGL</div>
+                                            <div class="trend-company">Alphabet Inc. Class A Common Stock</div>
+                                        </div>
+                                        <div class="trend-price-row">
+                                            <div class="trend-price">$335.36</div>
+                                            <div class="trend-change neg">-0.07%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="trend-chart">
+                                    <svg viewBox="0 0 900 300" preserveAspectRatio="none">
+                                        <path class="trend-line" d="M0,250 L50,220 L100,200 L150,210 L200,190 L250,200 L300,170 L350,190 L400,160 L450,170 L500,150 L550,130 L600,140 L650,120 L700,100 L750,110 L800,90 L850,95 L900,85"></path>
+                                        <line class="trend-baseline" x1="0" y1="135" x2="900" y2="135"></line>
+                                        <circle class="trend-point pos" cx="150" cy="210" r="4"></circle>
+                                        <circle class="trend-point pos" cx="400" cy="160" r="4"></circle>
+                                        <circle class="trend-point neg" cx="650" cy="120" r="4"></circle>
+                                        <circle class="trend-point pos" cx="850" cy="95" r="4"></circle>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="trend-card">
+                                <div class="trend-header">
+                                    <div class="trend-left">
+                                        <div class="trend-title-row">
+                                            <div class="trend-symbol">MSFT</div>
+                                            <div class="trend-company">Microsoft Corp</div>
+                                        </div>
+                                        <div class="trend-price-row">
+                                            <div class="trend-price">$425.18</div>
+                                            <div class="trend-change pos">+0.62%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="trend-chart">
+                                    <svg viewBox="0 0 900 300" preserveAspectRatio="none">
+                                        <path class="trend-line" d="M0,240 L60,230 L120,210 L180,220 L240,200 L300,190 L360,175 L420,185 L480,160 L540,150 L600,130 L660,120 L720,110 L780,95 L840,105 L900,90"></path>
+                                        <line class="trend-baseline" x1="0" y1="150" x2="900" y2="150"></line>
+                                        <circle class="trend-point pos" cx="240" cy="200" r="4"></circle>
+                                        <circle class="trend-point pos" cx="420" cy="185" r="4"></circle>
+                                        <circle class="trend-point pos" cx="660" cy="120" r="4"></circle>
+                                        <circle class="trend-point pos" cx="840" cy="105" r="4"></circle>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="trend-card">
+                                <div class="trend-header">
+                                    <div class="trend-left">
+                                        <div class="trend-title-row">
+                                            <div class="trend-symbol">TSLA</div>
+                                            <div class="trend-company">Tesla, Inc.</div>
+                                        </div>
+                                        <div class="trend-price-row">
+                                            <div class="trend-price">$437.06</div>
+                                            <div class="trend-change neg">-2.30%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="trend-chart">
+                                    <svg viewBox="0 0 900 300" preserveAspectRatio="none">
+                                        <path class="trend-line" d="M0,220 L70,210 L140,230 L210,200 L280,215 L350,190 L420,210 L490,180 L560,200 L630,160 L700,175 L770,150 L840,165 L900,140"></path>
+                                        <line class="trend-baseline" x1="0" y1="170" x2="900" y2="170"></line>
+                                        <circle class="trend-point neg" cx="140" cy="230" r="4"></circle>
+                                        <circle class="trend-point pos" cx="350" cy="190" r="4"></circle>
+                                        <circle class="trend-point neg" cx="560" cy="200" r="4"></circle>
+                                        <circle class="trend-point pos" cx="770" cy="150" r="4"></circle>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="trend-card">
+                                <div class="trend-header">
+                                    <div class="trend-left">
+                                        <div class="trend-title-row">
+                                            <div class="trend-symbol">AMZN</div>
+                                            <div class="trend-company">Amazon.com, Inc.</div>
+                                        </div>
+                                        <div class="trend-price-row">
+                                            <div class="trend-price">$174.22</div>
+                                            <div class="trend-change pos">+1.08%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="trend-chart">
+                                    <svg viewBox="0 0 900 300" preserveAspectRatio="none">
+                                        <path class="trend-line" d="M0,255 L60,240 L120,230 L180,235 L240,210 L300,220 L360,200 L420,190 L480,200 L540,175 L600,165 L660,150 L720,160 L780,140 L840,130 L900,125"></path>
+                                        <line class="trend-baseline" x1="0" y1="175" x2="900" y2="175"></line>
+                                        <circle class="trend-point pos" cx="240" cy="210" r="4"></circle>
+                                        <circle class="trend-point pos" cx="420" cy="190" r="4"></circle>
+                                        <circle class="trend-point pos" cx="660" cy="150" r="4"></circle>
+                                        <circle class="trend-point pos" cx="840" cy="130" r="4"></circle>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="trend-card">
+                                <div class="trend-header">
+                                    <div class="trend-left">
+                                        <div class="trend-title-row">
+                                            <div class="trend-symbol">JPM</div>
+                                            <div class="trend-company">JPMorgan Chase & Co.</div>
+                                        </div>
+                                        <div class="trend-price-row">
+                                            <div class="trend-price">$307.58</div>
+                                            <div class="trend-change neg">-1.10%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="trend-chart">
+                                    <svg viewBox="0 0 900 300" preserveAspectRatio="none">
+                                        <path class="trend-line" d="M0,230 L60,225 L120,220 L180,210 L240,205 L300,215 L360,200 L420,195 L480,205 L540,190 L600,185 L660,175 L720,180 L780,170 L840,165 L900,160"></path>
+                                        <line class="trend-baseline" x1="0" y1="190" x2="900" y2="190"></line>
+                                        <circle class="trend-point neg" cx="300" cy="215" r="4"></circle>
+                                        <circle class="trend-point pos" cx="420" cy="195" r="4"></circle>
+                                        <circle class="trend-point neg" cx="600" cy="185" r="4"></circle>
+                                        <circle class="trend-point pos" cx="840" cy="165" r="4"></circle>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+
+                <div class="view-group">
+                    <div class="view-title-main">Dark Pool</div>
+                    <main class="content-area darkpool-view-box">
+                        <div class="darkpool-header">
+                            <div>Time Since</div>
+                            <div>Ticker</div>
+                            <div>Expiration</div>
+                            <div>Trade, $</div>
+                            <div>Ticker price</div>
+                            <div>Chance</div>
+                            <div>Premium</div>
+                            <div>Unusualness</div>
+                        </div>
+                        <div class="darkpool-list">
+                            <div class="darkpool-row">
+                                <div>9 hours ago</div>
+                                <div class="dp-ticker"><span class="dp-pill green">NVDA</span> Nvidia Corp</div>
+                                <div>2026-01-30</div>
+                                <div class="dp-trade green">Buy Call 200</div>
+                                <div>$183.07</div>
+                                <div>9%</div>
+                                <div>$44K</div>
+                                <div class="dp-bars"><span></span><span></span><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="darkpool-row">
+                                <div>9 hours ago</div>
+                                <div class="dp-ticker"><span class="dp-pill green">NVDA</span> Nvidia Corp</div>
+                                <div>2026-01-16</div>
+                                <div class="dp-trade green">Buy Call 183</div>
+                                <div>$183.09</div>
+                                <div>35%</div>
+                                <div>$83K</div>
+                                <div class="dp-bars"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="darkpool-row">
+                                <div>9 hours ago</div>
+                                <div class="dp-ticker"><span class="dp-pill green">NVDA</span> Nvidia Corp</div>
+                                <div>2026-01-16</div>
+                                <div class="dp-trade green">Buy Call 185</div>
+                                <div>$182.98</div>
+                                <div>27%</div>
+                                <div>$35K</div>
+                                <div class="dp-bars"><span></span><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="darkpool-row highlight">
+                                <div>9 hours ago</div>
+                                <div class="dp-ticker"><span class="dp-pill green">NVDA</span> Nvidia Corp</div>
+                                <div>2026-01-23</div>
+                                <div class="dp-trade green">Buy Call 180</div>
+                                <div>$182.95</div>
+                                <div>40%</div>
+                                <div>$87K</div>
+                                <div class="dp-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="darkpool-row">
+                                <div>9 hours ago</div>
+                                <div class="dp-ticker"><span class="dp-pill green">NVDA</span> Nvidia Corp</div>
+                                <div>2026-01-16</div>
+                                <div class="dp-trade green">Buy Call 182.5</div>
+                                <div>$182.91</div>
+                                <div>36%</div>
+                                <div>$38K</div>
+                                <div class="dp-bars"><span></span><span></span><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="darkpool-row">
+                                <div>9 hours ago</div>
+                                <div class="dp-ticker"><span class="dp-pill red">NVDA</span> Nvidia Corp</div>
+                                <div>2026-01-16</div>
+                                <div class="dp-trade red">Buy Put 180</div>
+                                <div>$182.26</div>
+                                <div>26%</div>
+                                <div>$27K</div>
+                                <div class="dp-bars"><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="darkpool-row">
+                                <div>9 hours ago</div>
+                                <div class="dp-ticker"><span class="dp-pill green">NVDA</span> Nvidia Corp</div>
+                                <div>2027-06-17</div>
+                                <div class="dp-trade green">Buy Call 100</div>
+                                <div>$182.37</div>
+                                <div>46%</div>
+                                <div>$1.5M</div>
+                                <div class="dp-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="darkpool-row">
+                                <div>9 hours ago</div>
+                                <div class="dp-ticker"><span class="dp-pill red">GOOG</span> Alphabet Inc.</div>
+                                <div>2026-02-13</div>
+                                <div class="dp-trade red">Buy Put 335</div>
+                                <div>$336.62</div>
+                                <div>35%</div>
+                                <div>$778K</div>
+                                <div class="dp-bars"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            </div>
+
+            <!-- News View -->
+            <aside class="news-view view-group">
+                <div class="view-title-main">News</div>
+                <div class="news-card news-view-box">
+                    <div id="news-summary" class="news-summary"></div>
+                    <div class="news-section">
+                        
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">NVIDIA shares are trading higher. The Information reported China restricted NVIDIA chip purchases to special circumstances.</div>
+                                <div class="news-meta">Yesterday, 12:56 AM</div>
+                            </div>
+                        </div>
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">Nvidia, Eli Lilly Launch $1 Billion AI Lab To Build Meds</div>
+                                <div class="news-meta">Tue, Jan 13, 11:37 PM</div>
+                            </div>
+                        </div>
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">Thermo Fisher Scientific To Leverage NVIDIA Artificial Intelligence Platform For Automation, Accuracy And Speed Of Laboratories</div>
+                                <div class="news-meta">Tue, Jan 13, 5:31 AM</div>
+                            </div>
+                        </div>
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">NVIDIA And Eli Lilly Announce A First-Of-Its-Kind AI Co-Innovation Lab Focused On Applying AI To Tackle...</div>
+                                <div class="news-meta">Mon, Jan 12, 11:02 PM</div>
+                            </div>
+                        </div>
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">Nvidia Appoints Google Executive Alison Wagonfeld As Chief Marketing Officer</div>
+                                <div class="news-meta">Fri, Jan 9, 11:06 PM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-section">
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">Alibaba Steps Up AI Race With Potential Nvidia Mega Order</div>
+                                <div class="news-meta">Fri, Jan 9, 6:41 PM</div>
+                            </div>
+                        </div>
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">Nvidia Tightens H200 Chip Sales To China, Shift Risk to Buyers</div>
+                                <div class="news-meta">Thu, Jan 8, 9:56 PM</div>
+                            </div>
+                        </div>
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">Caterpillar Collaborates With NVIDIA To Drive Innovation Across Industries Through Next-Generation AI-...</div>
+                                <div class="news-meta">Thu, Jan 8, 1:08 AM</div>
+                            </div>
+                        </div>
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">Jensen Huang Won't Regularly Update Nvidia's $500B AI Visibility, But CFO Says Figure Has 'Definitely...</div>
+                                <div class="news-meta">Wed, Jan 7, 3:45 PM</div>
+                            </div>
+                        </div>
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">Nvidia CEO Jensen Huang Says Chinese Approval For H200 AI Chips Will Show Up Quietly In Purchase...</div>
+                                <div class="news-meta">Wed, Jan 7, 9:52 AM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-section">
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">PepsiCo Partners With Siemens, Nvidia To Enhance Plant, Supply Chain Operations Through Advance...</div>
+                                <div class="news-meta">Wed, Jan 7, 12:31 AM</div>
+                            </div>
+                        </div>
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">Universal Music Group To Transform Music Experience For Billions Of Fans With NVIDIA AI</div>
+                                <div class="news-meta">Wed, Jan 7, 12:02 AM</div>
+                            </div>
+                        </div>
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">AMD Takes On Nvidia With New AI Chip For Corporate Data Centers</div>
+                                <div class="news-meta">Tue, Jan 6, 10:34 PM</div>
+                            </div>
+                        </div>
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">Elon Musk Says Nvidia's Next-Gen Rubin Chips Won't Be Operational At Scale Soon As Tesla Works On In-...</div>
+                                <div class="news-meta">Tue, Jan 6, 3:27 PM</div>
+                            </div>
+                        </div>
+
+                        <div class="news-row">
+                            <div class="news-content">
+                                <div class="news-headline">Nvidia CEO Jensen Huang Says Blackwell Successor Vera Rubin Is In 'Full Production' At CES 2026: Here ...</div>
+                                <div class="news-meta">Tue, Jan 6, 11:00 AM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+        </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

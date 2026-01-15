@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeVision - Watchlist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- 侧边导航栏 (固定在最右侧) -->
+    <nav class="side-nav">
+        <a href="index.html" class="nav-item" title="Home">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-label">Home</div>
+        </a>
+        <a href="watchlist.html" class="nav-item active" title="Watchlist">
+            <div class="nav-icon">📋</div>
+            <div class="nav-label">Watchlist</div>
+        </a>
+        <div class="nav-item" title="Trends AI">
+            <div class="nav-icon">🤖</div>
+            <div class="nav-label">Trends AI</div>
+        </div>
+        <div class="nav-item" title="Charts">
+            <div class="nav-icon">📊</div>
+            <div class="nav-label">Charts</div>
+        </div>
+        <div class="nav-item" title="Dark Pool">
+            <div class="nav-icon">💧</div>
+            <div class="nav-label">Dark Pool</div>
+        </div>
+        <div class="nav-item" title="Trade">
+            <div class="nav-icon">⚡</div>
+            <div class="nav-label">Trade</div>
+        </div>
+        <div class="nav-spacer"></div>
+        
+        <!-- Account 相关的底部项 (整合为下拉菜单) -->
+        <div class="nav-item account-wrapper" id="account-trigger" title="Account">
+            <div class="nav-icon">👤</div>
+            <div class="nav-label">Account</div>
+            
+            <!-- Account Dropdown -->
+            <div class="account-dropdown" id="account-dropdown">
+                <div class="dropdown-item">
+                    <span class="dropdown-icon">⚙️</span>
+                    <span class="dropdown-text">Settings</span>
+                </div>
+                <div class="dropdown-item toggle-row">
+                    <span class="dropdown-text">Mode</span>
+                    <div class="mode-toggle-switch">
+                        <input type="checkbox" id="mode-checkbox" checked>
+                        <label for="mode-checkbox"></label>
+                    </div>
+                </div>
+                <div class="dropdown-item">
+                    <span class="dropdown-icon">❓</span>
+                    <span class="dropdown-text">Help</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="main-layout">
+        <!-- 顶部工具栏 -->
+        <header class="top-bar">
+            <div class="left-section">
+                <div class="logo">TradeVision</div>
+                <div class="market-timer">Open • 05:35:07 until close</div>
+            </div>
+            <div class="center-section">
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" placeholder="Search for anything">
+                </div>
+            </div>
+            <div class="right-section">
+                <button class="refer-btn">🎁 Refer + Earn</button>
+            </div>
+        </header>
+
+        <div class="watchlist-page">
+            <div class="view-title-main">Watchlists</div>
+            <div class="watchlist-grid">
+                <div class="watchlist-card">
+                    <div class="watchlist-card-menu">
+                        <button class="card-menu-btn" type="button">⋯</button>
+                        <div class="card-menu-dropdown">
+                            <div class="card-menu-item">Edit</div>
+                            <div class="card-menu-item">Delete</div>
+                        </div>
+                    </div>
+                    <div class="watchlist-icon"><span>🟢</span></div>
+                    <div class="watchlist-name">US Market (S&P 500)</div>
+                    <div class="watchlist-desc">Large-cap benchmark coverage</div>
+                    <div class="watchlist-meta">
+                        <span class="watchlist-count">124 tickers</span>
+                        <span class="watchlist-updated">Updated 2 days ago</span>
+                    </div>
+                </div>
+                <div class="watchlist-card">
+                    <div class="watchlist-card-menu">
+                        <button class="card-menu-btn" type="button">⋯</button>
+                        <div class="card-menu-dropdown">
+                            <div class="card-menu-item">Edit</div>
+                            <div class="card-menu-item">Delete</div>
+                        </div>
+                    </div>
+                    <div class="watchlist-icon"><span>📁</span></div>
+                    <div class="watchlist-name">NASDAQ 100</div>
+                    <div class="watchlist-desc">Growth and mega-cap focus</div>
+                    <div class="watchlist-meta">
+                        <span class="watchlist-count">100 tickers</span>
+                        <span class="watchlist-updated">Updated 6 hours ago</span>
+                    </div>
+                </div>
+                <div class="watchlist-card">
+                    <div class="watchlist-card-menu">
+                        <button class="card-menu-btn" type="button">⋯</button>
+                        <div class="card-menu-dropdown">
+                            <div class="card-menu-item">Edit</div>
+                            <div class="card-menu-item">Delete</div>
+                        </div>
+                    </div>
+                    <div class="watchlist-icon"><span>🏷️</span></div>
+                    <div class="watchlist-name">News Alert Starter</div>
+                    <div class="watchlist-desc">High-signal headlines watch</div>
+                    <div class="watchlist-meta">
+                        <span class="watchlist-count">48 tickers</span>
+                        <span class="watchlist-updated">Updated 1 day ago</span>
+                    </div>
+                </div>
+                <div class="watchlist-card">
+                    <div class="watchlist-card-menu">
+                        <button class="card-menu-btn" type="button">⋯</button>
+                        <div class="card-menu-dropdown">
+                            <div class="card-menu-item">Edit</div>
+                            <div class="card-menu-item">Delete</div>
+                        </div>
+                    </div>
+                    <div class="watchlist-icon"><span>🔹</span></div>
+                    <div class="watchlist-name">My Watchlist</div>
+                    <div class="watchlist-desc">Personal priority names</div>
+                    <div class="watchlist-meta">
+                        <span class="watchlist-count">32 tickers</span>
+                        <span class="watchlist-updated">Updated 3 hours ago</span>
+                    </div>
+                </div>
+                <div class="watchlist-card">
+                    <div class="watchlist-card-menu">
+                        <button class="card-menu-btn" type="button">⋯</button>
+                        <div class="card-menu-dropdown">
+                            <div class="card-menu-item">Edit</div>
+                            <div class="card-menu-item">Delete</div>
+                        </div>
+                    </div>
+                    <div class="watchlist-icon"><span>🧩</span></div>
+                    <div class="watchlist-name">Jan 5th</div>
+                    <div class="watchlist-desc">Earnings week focus list</div>
+                    <div class="watchlist-meta">
+                        <span class="watchlist-count">21 tickers</span>
+                        <span class="watchlist-updated">Updated 4 days ago</span>
+                    </div>
+                </div>
+                <div class="watchlist-card">
+                    <div class="watchlist-card-menu">
+                        <button class="card-menu-btn" type="button">⋯</button>
+                        <div class="card-menu-dropdown">
+                            <div class="card-menu-item">Edit</div>
+                            <div class="card-menu-item">Delete</div>
+                        </div>
+                    </div>
+                    <div class="watchlist-icon"><span>🟦</span></div>
+                    <div class="watchlist-name">Tech</div>
+                    <div class="watchlist-desc">Semis, cloud, and AI</div>
+                    <div class="watchlist-meta">
+                        <span class="watchlist-count">86 tickers</span>
+                        <span class="watchlist-updated">Updated 30 minutes ago</span>
+                    </div>
+                </div>
+                <div class="watchlist-card">
+                    <div class="watchlist-card-menu">
+                        <button class="card-menu-btn" type="button">⋯</button>
+                        <div class="card-menu-dropdown">
+                            <div class="card-menu-item">Edit</div>
+                            <div class="card-menu-item">Delete</div>
+                        </div>
+                    </div>
+                    <div class="watchlist-icon"><span>🧵</span></div>
+                    <div class="watchlist-name">Beauty and Fashion</div>
+                    <div class="watchlist-desc">Consumer and brand leaders</div>
+                    <div class="watchlist-meta">
+                        <span class="watchlist-count">27 tickers</span>
+                        <span class="watchlist-updated">Updated 5 days ago</span>
+                    </div>
+                </div>
+                <div class="watchlist-card">
+                    <div class="watchlist-card-menu">
+                        <button class="card-menu-btn" type="button">⋯</button>
+                        <div class="card-menu-dropdown">
+                            <div class="card-menu-item">Edit</div>
+                            <div class="card-menu-item">Delete</div>
+                        </div>
+                    </div>
+                    <div class="watchlist-icon"><span>🟩</span></div>
+                    <div class="watchlist-name">Health and Fitness</div>
+                    <div class="watchlist-desc">Defensive and services mix</div>
+                    <div class="watchlist-meta">
+                        <span class="watchlist-count">41 tickers</span>
+                        <span class="watchlist-updated">Updated 2 hours ago</span>
+                    </div>
+                </div>
+                <div class="watchlist-card">
+                    <div class="watchlist-card-menu">
+                        <button class="card-menu-btn" type="button">⋯</button>
+                        <div class="card-menu-dropdown">
+                            <div class="card-menu-item">Edit</div>
+                            <div class="card-menu-item">Delete</div>
+                        </div>
+                    </div>
+                    <div class="watchlist-icon"><span>🛡️</span></div>
+                    <div class="watchlist-name">Defense</div>
+                    <div class="watchlist-desc">Prime contractors and supply</div>
+                    <div class="watchlist-meta">
+                        <span class="watchlist-count">18 tickers</span>
+                        <span class="watchlist-updated">Updated 1 week ago</span>
+                    </div>
+                </div>
+                <div class="watchlist-card">
+                    <div class="watchlist-card-menu">
+                        <button class="card-menu-btn" type="button">⋯</button>
+                        <div class="card-menu-dropdown">
+                            <div class="card-menu-item">Edit</div>
+                            <div class="card-menu-item">Delete</div>
+                        </div>
+                    </div>
+                    <div class="watchlist-icon"><span>🧭</span></div>
+                    <div class="watchlist-name">Travel and Hospitality</div>
+                    <div class="watchlist-desc">Airlines, hotels, leisure</div>
+                    <div class="watchlist-meta">
+                        <span class="watchlist-count">22 tickers</span>
+                        <span class="watchlist-updated">Updated 3 days ago</span>
+                    </div>
+                </div>
+                <div class="watchlist-card">
+                    <div class="watchlist-card-menu">
+                        <button class="card-menu-btn" type="button">⋯</button>
+                        <div class="card-menu-dropdown">
+                            <div class="card-menu-item">Edit</div>
+                            <div class="card-menu-item">Delete</div>
+                        </div>
+                    </div>
+                    <div class="watchlist-icon"><span>⚡</span></div>
+                    <div class="watchlist-name">Energy</div>
+                    <div class="watchlist-desc">Oil majors and services</div>
+                    <div class="watchlist-meta">
+                        <span class="watchlist-count">35 tickers</span>
+                        <span class="watchlist-updated">Updated 8 hours ago</span>
+                    </div>
+                </div>
+                <div class="watchlist-card">
+                    <div class="watchlist-card-menu">
+                        <button class="card-menu-btn" type="button">⋯</button>
+                        <div class="card-menu-dropdown">
+                            <div class="card-menu-item">Edit</div>
+                            <div class="card-menu-item">Delete</div>
+                        </div>
+                    </div>
+                    <div class="watchlist-icon"><span>🧿</span></div>
+                    <div class="watchlist-name">Financials</div>
+                    <div class="watchlist-desc">Banks, brokers, insurers</div>
+                    <div class="watchlist-meta">
+                        <span class="watchlist-count">52 tickers</span>
+                        <span class="watchlist-updated">Updated 12 hours ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

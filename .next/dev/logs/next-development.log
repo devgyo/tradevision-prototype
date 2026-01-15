@@ -1,0 +1,7 @@
+[00:01:16.843] Server  ERROR   Error: ENOENT: no such file or directory, scandir '/Users/j/Desktop/test/src/app'
+[00:01:16.845] Server  ERROR   ⨯ "unhandledRejection:" Error: ENOENT: no such file or directory, scandir '/Users/j/Desktop/test/src/app'
+[00:01:16.846] Server  ERROR   ⨯ "unhandledRejection: " Error: ENOENT: no such file or directory, scandir '/Users/j/Desktop/test/src/app'
+[00:01:16.855] Server  ERROR   Error: ENOENT: no such file or directory, scandir '/Users/j/Desktop/test/src/app'
+[00:01:16.856] Server  ERROR   Error: ENOENT: no such file or directory, scandir '/Users/j/Desktop/test/src/app'
+[00:01:16.858] Server  ERROR   Error: ENOENT: no such file or directory, scandir '/Users/j/Desktop/test/src/app'
+[00:01:16.858] Server  ERROR   Error: ENOENT: no such file or directory, scandir '/Users/j/Desktop/test/src/app'
